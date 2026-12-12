@@ -22,8 +22,8 @@
     <meta name="twitter:description" content="A Little Advent Calendar, 24 Magical Surprises" />
     <meta name="twitter:image" content="https://codemod3d.github.io/christmas_card/og.jpg" />
     <meta name="twitter:image:alt" content="Merry Little Tree title beside a decorated Christmas tree and gifts in the snow" />
-    <script type="module" crossorigin src="/christmas_card/assets/index-TcLd7JNX.js"></script>
-    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index--7ZBkn4M.css">
+    <script type="module" crossorigin src="/christmas_card/assets/index-DRrrStin.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-3hkW6z0w.css">
   </head>
   <body>
     <main class="app">
@@ -188,12 +188,32 @@
       </div>
       <details class="settings-group settings-credits">
         <summary>Credits</summary>
-        <p>Music: We Wish You a Merry Christmas</p>
-        <p>Artist: Abydos_Music</p>
-        <p>Source: <a href="https://pixabay.com/music/christmas-we-wish-you-a-merry-christmas-196020/" target="_blank" rel="noopener noreferrer">Pixabay</a></p>
-        <p>License: <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener noreferrer">Pixabay Content License</a></p>
-        <p id="audio-credits-note" hidden>These tracks are credited for the local preview. Audio files are excluded from this build.</p>
-        <ul id="sound-credits" aria-label="Sound effects"></ul>
+        <section class="credits-creator" aria-label="Creator">
+          <h3>Merry Little Tree</h3>
+          <p class="credits-byline">Created &amp; Developed by <strong class="credits-name">codemod</strong></p>
+          <div class="credits-social">
+            <a href="https://www.youtube.com/codemod3d" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/codemod" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://litt.ly/codemod" target="_blank" rel="noopener noreferrer">All Links</a>
+          </div>
+        </section>
+        <section class="credits-section" aria-labelledby="ai-credits-title">
+          <h3 id="ai-credits-title">AI Assistants</h3>
+          <ul><li>ChatGPT &amp; Codex</li><li>Tripo AI</li></ul>
+        </section>
+        <section class="credits-section" aria-labelledby="audio-credits-title">
+          <h3 id="audio-credits-title">Audio Credits</h3>
+          <p>Licensed under the <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener noreferrer">Pixabay Content License</a></p>
+          <p id="audio-credits-note" hidden>These tracks are credited for the local preview. Audio files are excluded from this build.</p>
+          <details class="audio-list">
+            <summary>Audio List</summary>
+            <ul id="sound-credits" aria-label="Audio tracks"></ul>
+          </details>
+        </section>
       </details>
     </dialog>
     <dialog id="tutorial-dialog" class="tutorial" aria-labelledby="tutorial-title" aria-describedby="tutorial-description">
