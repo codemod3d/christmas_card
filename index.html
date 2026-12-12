@@ -1,113 +1,222 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#eff3ed" />
-    <link rel="icon" href="data:," />
-    <title>크리스마스 트리 꾸미기</title>
+    <meta name="theme-color" content="#172F27" />
+    <title>Merry Little Tree</title>
+    <meta name="description" content="A Little Advent Calendar, 24 Magical Surprises" />
+    <link rel="icon" type="image/x-icon" href="/christmas_card/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/christmas_card/favicon.png?v=2" sizes="32x32" />
+    <meta property="og:title" content="Merry Little Tree" />
+    <meta property="og:description" content="A Little Advent Calendar, 24 Magical Surprises" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://codemod3d.github.io/christmas_card/" />
+    <meta property="og:image" content="https://codemod3d.github.io/christmas_card/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Merry Little Tree title beside a decorated Christmas tree and gifts in the snow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Merry Little Tree" />
+    <meta name="twitter:description" content="A Little Advent Calendar, 24 Magical Surprises" />
+    <meta name="twitter:image" content="https://codemod3d.github.io/christmas_card/og.jpg" />
+    <meta name="twitter:image:alt" content="Merry Little Tree title beside a decorated Christmas tree and gifts in the snow" />
+    <script type="module" crossorigin src="/christmas_card/assets/index-BagmUifV.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-D-6fAryh.css">
   </head>
   <body>
     <main class="app">
       <header class="header">
-        <h1>크리스마스 트리 꾸미기</h1>
-        <div class="view-actions" role="group" aria-label="트리 보기 설정">
-          <button id="reset-view" class="icon-button" type="button" title="시점 초기화" aria-label="시점 초기화" disabled>
-            <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
-          </button>
-          <button id="auto-rotate" class="icon-button" type="button" title="자동 회전" aria-label="자동 회전" aria-pressed="false" disabled>
-            <svg viewBox="0 0 24 24"><path d="M6 8a7 7 0 1 1 0 8m-3-3 3 3 3-3m1-5 6 4-6 4Z"/></svg>
-          </button>
-          <button id="lights" class="lights-button" type="button" aria-pressed="true" disabled>
-            <svg viewBox="0 0 24 24"><path d="M8 17h8m-7 3h6m-8-9a5 5 0 1 1 10 0c0 2.4-2 3-2 6H9c0-3-2-3.6-2-6Z"/></svg>
-            <span>전구 <span id="lights-state">켜짐</span></span>
-          </button>
+        <div class="site-title" lang="en">
+          <span class="title-sparkle" aria-hidden="true">✦</span>
+          <h1>Merry Little Tree</h1>
+          <p>A Little Advent Calendar, 24 Magical Surprises</p>
         </div>
       </header>
-      <section id="viewport" class="viewport" aria-label="트리 꾸미기 공간">
-        <p id="status" class="status" role="status">트리를 불러오는 중…</p>
-        <div class="history-actions" role="group" aria-label="장식 작업 기록">
-          <button id="undo" class="icon-button" type="button" title="실행 취소" aria-label="실행 취소" disabled>
+      <section id="viewport" class="viewport" aria-label="Christmas tree viewer">
+        <p id="status" class="status" role="status">Loading the tree…</p>
+        <div class="utility-panel tool-panel" role="group" aria-label="View, history and sound">
+          <button id="reset-view" class="utility-text" type="button" disabled>Reset View</button>
+          <button id="auto-rotate" class="utility-text" type="button" aria-pressed="false" disabled>Auto Spin</button>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <button id="undo" class="icon-button" type="button" title="Undo" aria-label="Undo" disabled>
             <svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>
           </button>
-          <button id="redo" class="icon-button" type="button" title="다시 실행" aria-label="다시 실행" disabled>
+          <button id="redo" class="icon-button" type="button" title="Redo" aria-label="Redo" disabled>
             <svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10a5 5 0 0 0 0 10h3"/></svg>
           </button>
-        </div>
-        <div class="creation-actions" role="group" aria-label="트리 활용">
-          <button id="photo-mode" class="icon-button" type="button" title="사진 촬영" aria-label="사진 촬영" disabled>
-            <svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <button id="mute-sound" class="icon-button" type="button" title="Mute all sound" aria-label="Mute all sound" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="speaker-waves" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="speaker-slash" d="M3 3l18 18"/></svg>
           </button>
-          <button id="card-mode" class="icon-button" type="button" title="카드 만들기" aria-label="카드 만들기" disabled>
+          <button id="settings-button" class="icon-button" type="button" title="Settings" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings-dialog" disabled>
+            <svg viewBox="0 0 24 24"><path d="M10 3h4l.7 2.8 2 .9 2.5-1.1 2 3.5-2 1.9v2l2 1.9-2 3.5-2.5-1.1-2 .9-.7 2.8h-4l-.7-2.8-2-.9-2.5 1.1-2-3.5 2-1.9v-2l-2-1.9 2-3.5 2.5 1.1 2-.9L10 3Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </button>
+        </div>
+        <button id="lights" class="icon-button legacy-lights" type="button" title="Lights" aria-label="Lights" aria-pressed="true" hidden disabled>
+          <svg viewBox="0 0 24 24"><path d="M8 17h8m-7 3h6m-8-9a5 5 0 1 1 10 0c0 2.4-2 3-2 6H9c0-3-2-3.6-2-6Z"/></svg>
+        </button>
+        <div class="creation-actions tool-panel" role="group" aria-label="Website and card sharing">
+          <button id="share-site" class="icon-button" type="button" title="Share Website" aria-label="Share Website">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>
+          </button>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <button id="card-mode" class="card-button utility-text" type="button" title="Make a Card" disabled>
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-          </button>
-          <button id="reset-decorations" class="icon-button" type="button" title="꾸미기 초기화" aria-label="꾸미기 초기화" disabled>
-            <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6m2-2v4l3 2"/></svg>
+            <span>Make a Card</span>
           </button>
         </div>
-        <div id="editor" class="editor" role="group" aria-label="장식 편집" hidden>
-          <button data-edit="translate" class="icon-button" type="button" title="이동" aria-label="이동" aria-pressed="false">
+        <div id="editor" class="editor tool-panel" role="group" aria-label="Ornament editing">
+          <button data-edit="translate" class="icon-button" type="button" title="Move" aria-label="Move" aria-pressed="false" disabled>
             <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg>
           </button>
-          <button data-edit="rotate" class="icon-button" type="button" title="회전" aria-label="회전" aria-pressed="false">
+          <button data-edit="rotate" class="icon-button" type="button" title="Rotate" aria-label="Rotate" aria-pressed="false" disabled>
             <svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8m0-13v5h-5"/><circle cx="12" cy="12" r="1.7"/></svg>
           </button>
           <div class="scale-tool">
-            <button data-edit="scale" class="icon-button" type="button" title="크기" aria-label="크기" aria-expanded="false" aria-controls="scale-tools">
+            <button data-edit="scale" class="icon-button" type="button" title="Scale" aria-label="Scale" aria-expanded="false" aria-controls="scale-tools" disabled>
               <svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg>
             </button>
-            <div id="scale-tools" class="scale-tools" role="group" aria-label="균일 크기 조절" hidden>
-              <button id="scale-up" class="icon-button" type="button" aria-label="확대">+</button>
-              <button id="scale-down" class="icon-button" type="button" aria-label="축소">−</button>
+            <div id="scale-tools" class="scale-tools tool-panel" role="group" aria-label="Scale ornament" hidden>
+              <button id="scale-up" class="icon-button" type="button" title="Increase Scale" aria-label="Increase Scale">+</button>
+              <button id="scale-down" class="icon-button" type="button" title="Decrease Scale" aria-label="Decrease Scale">−</button>
             </div>
           </div>
-          <button id="duplicate" class="icon-button" type="button" title="복제" aria-label="복제">
+          <button id="duplicate" class="icon-button" type="button" title="Duplicate" aria-label="Duplicate" disabled>
             <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
           </button>
-          <button id="delete" class="icon-button delete-button" type="button" title="삭제" aria-label="삭제">
+          <button id="delete" class="icon-button delete-button" type="button" title="Delete" aria-label="Delete" disabled>
             <svg viewBox="0 0 24 24"><path d="M4 7h16m-9 4v6m3-6v6M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
           </button>
         </div>
-        <p id="instructions" class="instructions" aria-live="polite">캘린더를 열고 장식을 골라 주세요.</p>
+        <p id="instructions" class="instructions" aria-live="polite">Open a calendar door to choose an ornament.</p>
       </section>
-      <section id="calendar" class="calendar" aria-label="어드벤트 캘린더"></section>
+      <section class="calendar-panel" aria-labelledby="calendar-heading">
+        <div class="calendar-header">
+          <h2 id="calendar-heading">Advent Calendar</h2>
+          <span>24 Random Ornaments</span>
+        </div>
+        <div id="calendar" class="calendar"></div>
+      </section>
     </main>
     <main id="presentation" class="presentation" hidden>
       <header class="presentation-header">
-        <button id="presentation-back" class="text-button" type="button"></button>
-        <h1 id="presentation-title" tabindex="-1"></h1>
-        <button id="card-preview" class="text-button" type="button">미리보기</button>
-        <button id="download-png" class="text-button" type="button">PNG 저장</button>
+        <button id="presentation-back" class="icon-button" type="button" title="Back to Tree" aria-label="Back to Tree">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7m-7-7h16"/></svg>
+        </button>
+        <h1 id="presentation-title" tabindex="-1">Make a Card</h1>
       </header>
-      <div class="presentation-layout">
-        <article class="card-preview">
-          <header class="card-heading">
-            <h2>Merry Christmas</h2>
-            <p id="card-to"></p>
-          </header>
-          <div id="presentation-stage" class="presentation-stage" aria-label="3D 트리 사진과 카드 장면">
-            <canvas id="backdrop" width="1000" height="750" aria-hidden="true"></canvas>
-          </div>
-          <div class="card-copy">
-            <p id="card-message"></p>
-            <p id="card-from"></p>
-          </div>
-        </article>
-        <section id="presentation-options" class="presentation-options" aria-label="사진과 카드 설정">
-          <label for="photo-background">배경</label>
-          <select id="photo-background"></select>
-          <div id="card-fields">
-            <label for="recipient">받는 사람</label>
-            <input id="recipient" maxlength="40" />
-            <label for="message">크리스마스 메시지</label>
-            <textarea id="message" rows="5" maxlength="220"></textarea>
-            <label for="sender">보내는 사람</label>
-            <input id="sender" maxlength="40" />
-          </div>
-        </section>
+      <article id="christmas-card" class="christmas-card" aria-label="Christmas card" tabindex="-1">
+        <span class="card-sparkle" aria-hidden="true">&#10022;</span>
+        <p class="card-person">To. <span id="card-to" class="card-editable" data-field="to">you</span></p>
+        <div id="card-photo" class="card-photo" role="img" aria-label="Decorated Christmas tree"></div>
+        <p class="card-message"><span id="card-message" class="card-editable" data-field="message">Merry Christmas!</span></p>
+        <p class="card-person">From. <span id="card-from" class="card-editable" data-field="from">me</span></p>
+        <svg class="card-flourish" viewBox="0 0 80 14" aria-hidden="true"><path d="M40 8C28-4 20 16 6 8m34 0C52-4 60 16 74 8M40 4l3 4-3 4-3-4Z"/></svg>
+      </article>
+      <div id="card-editor-actions">
+        <p class="card-hint">Tap the text to personalize your card.</p>
+        <div class="card-actions">
+          <button id="download-png" class="text-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Save Image
+          </button>
+          <button id="share-card" class="text-button gold-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-6.5 18-4.5-7-7-4.5L21 3Zm0 0L10 14"/></svg> Share Card
+          </button>
+        </div>
       </div>
-      <p id="presentation-status" role="status" hidden></p>
+      <div id="card-recipient-actions" hidden>
+        <p class="card-hint">Make your own Christmas magic.</p>
+        <a id="create-tree" class="text-button gold-button" href="./">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 7 9h2l-5 5h4l-5 5h18l-5-5h4l-5-5h2l-5-6Zm0 16v3"/></svg> Create Your Own Tree
+        </a>
+      </div>
     </main>
-    <script type="module" src="/src/main.js"></script>
+    <p id="card-loading" class="card-hint" role="status" hidden>Opening your Christmas card&hellip;</p>
+    <div id="card-transition" hidden>
+      <div class="transition-photo" aria-hidden="true"></div>
+      <div class="transition-flash" aria-hidden="true"></div>
+      <button id="skip-card-transition" type="button" aria-label="Skip card animation"></button>
+    </div>
+    <p id="share-notice" class="popup share-notice" role="status" hidden></p>
+    <dialog id="share-dialog" class="popup" aria-labelledby="share-title">
+      <h2 id="share-title">Copy Link</h2>
+      <p>Select and copy this link to share it.</p>
+      <input type="url" readonly aria-label="Share link" />
+      <form method="dialog" class="confirm-actions"><button class="text-button" type="submit">Close</button></form>
+    </dialog>
+    <dialog id="settings-dialog" class="popup settings-popup" aria-labelledby="settings-title">
+      <div class="popup-header">
+        <h2 id="settings-title">Settings</h2>
+        <form method="dialog">
+          <button class="icon-button" type="submit" title="Close Settings" aria-label="Close Settings">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </form>
+      </div>
+      <div class="settings-group">
+        <button id="how-to-play" class="settings-row" type="button" aria-haspopup="dialog" aria-controls="tutorial-dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M3 4c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg>
+          <span>How to Play</span>
+        </button>
+      </div>
+      <div class="settings-group">
+        <p id="mute-status" class="mute-status" hidden>All sound is muted. Your individual settings are saved.</p>
+        <button class="settings-row" type="button" role="switch" aria-checked="false" data-preference="music">
+          <svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg>
+          <span>Music</span><span class="toggle-track" aria-hidden="true"></span>
+        </button>
+        <button class="settings-row" type="button" role="switch" aria-checked="false" data-preference="soundEffects">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+          <span>Sound Effects</span><span class="toggle-track" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="settings-group">
+        <button id="clear-decorations" class="settings-row danger" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16m-9 4v6m3-6v6M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+          <span>Clear Decorations</span>
+        </button>
+        <button id="reset-decorations" class="settings-row danger" type="button">
+          <svg viewBox="0 0 24 24"><path d="M3 6h3l12 12h3m-4-4 4 4-4 4M3 18h3l4-4m4-4 4-4h3m-4-4 4 4-4 4"/></svg>
+          <span>New Advent Calendar</span>
+        </button>
+      </div>
+      <details class="settings-group settings-credits">
+        <summary>Credits</summary>
+        <p>Music: We Wish You a Merry Christmas</p>
+        <p>Artist: Abydos_Music</p>
+        <p>Source: <a href="https://pixabay.com/music/christmas-we-wish-you-a-merry-christmas-196020/" target="_blank" rel="noopener noreferrer">Pixabay</a></p>
+        <p>License: <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener noreferrer">Pixabay Content License</a></p>
+        <p id="audio-credits-note" hidden>These tracks are credited for the local preview. Audio files are excluded from this build.</p>
+        <ul id="sound-credits" aria-label="Sound effects"></ul>
+      </details>
+    </dialog>
+    <dialog id="tutorial-dialog" class="tutorial" aria-labelledby="tutorial-title" aria-describedby="tutorial-description">
+      <form method="dialog" class="tutorial-close-form">
+        <button class="tutorial-close" type="submit" aria-label="Close tutorial" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+      <div id="tutorial-art" class="tutorial-art" aria-hidden="true"></div>
+      <div class="tutorial-copy" aria-live="polite">
+        <h2 id="tutorial-title"></h2>
+        <p id="tutorial-description"></p>
+      </div>
+      <nav id="tutorial-dots" class="tutorial-dots" aria-label="Tutorial pages"></nav>
+      <div class="tutorial-actions">
+        <button id="tutorial-previous" type="button">Previous</button>
+        <button id="tutorial-next" type="button">Next</button>
+        <form method="dialog"><button id="tutorial-done" type="submit" hidden>Let's Decorate!</button></form>
+      </div>
+    </dialog>
+    <dialog id="confirm-dialog" class="popup confirmation-popup" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <form method="dialog" class="confirm-actions">
+        <button class="text-button" type="submit" value="cancel" autofocus>Cancel</button>
+        <button class="text-button confirm-submit" type="submit" value="confirm">Confirm</button>
+      </form>
+    </dialog>
   </body>
 </html>
