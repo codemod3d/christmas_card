@@ -22,8 +22,8 @@
     <meta name="twitter:description" content="A Little Advent Calendar, 24 Magical Surprises" />
     <meta name="twitter:image" content="https://codemod3d.github.io/christmas_card/og.jpg" />
     <meta name="twitter:image:alt" content="Merry Little Tree title beside a decorated Christmas tree and gifts in the snow" />
-    <script type="module" crossorigin src="/christmas_card/assets/index-DRrrStin.js"></script>
-    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-3hkW6z0w.css">
+    <script type="module" crossorigin src="/christmas_card/assets/index-Clasurhm.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-BJi4uoei.css">
   </head>
   <body>
     <main class="app">
@@ -38,6 +38,7 @@
         <p id="status" class="status" role="status">Loading the tree…</p>
         <div class="utility-panel tool-panel" role="group" aria-label="View, history and sound">
           <button id="reset-view" class="utility-text" type="button" disabled>Reset View</button>
+          <span class="utility-divider" aria-hidden="true"></span>
           <button id="auto-rotate" class="utility-text" type="button" aria-pressed="false" disabled>Auto Spin</button>
           <span class="utility-divider" aria-hidden="true"></span>
           <button id="undo" class="icon-button" type="button" title="Undo" aria-label="Undo" disabled>
@@ -46,7 +47,6 @@
           <button id="redo" class="icon-button" type="button" title="Redo" aria-label="Redo" disabled>
             <svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10a5 5 0 0 0 0 10h3"/></svg>
           </button>
-          <span class="utility-divider" aria-hidden="true"></span>
           <button id="mute-sound" class="icon-button" type="button" title="Mute all sound" aria-label="Mute all sound" aria-pressed="false" disabled>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="speaker-waves" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="speaker-slash" d="M3 3l18 18"/></svg>
           </button>
@@ -109,10 +109,10 @@
       </header>
       <article id="christmas-card" class="christmas-card" aria-label="Christmas card" tabindex="-1">
         <span class="card-sparkle" aria-hidden="true">&#10022;</span>
-        <p class="card-person">To. <span id="card-to" class="card-editable" data-field="to">you</span></p>
+        <p class="card-person card-to">To. <span id="card-to" class="card-editable" data-field="to">you</span></p>
         <div id="card-photo" class="card-photo" role="img" aria-label="Decorated Christmas tree"></div>
         <p class="card-message"><span id="card-message" class="card-editable" data-field="message">Merry Christmas!</span></p>
-        <p class="card-person">From. <span id="card-from" class="card-editable" data-field="from">me</span></p>
+        <p class="card-person card-from">From. <span id="card-from" class="card-editable" data-field="from">me</span></p>
         <svg class="card-flourish" viewBox="0 0 80 14" aria-hidden="true"><path d="M40 8C28-4 20 16 6 8m34 0C52-4 60 16 74 8M40 4l3 4-3 4-3-4Z"/></svg>
       </article>
       <div id="card-editor-actions">
@@ -126,11 +126,33 @@
           </button>
         </div>
       </div>
-      <div id="card-recipient-actions" hidden>
-        <p class="card-hint">Make your own Christmas magic.</p>
+      <div id="card-recipient-actions" class="recipient-actions" hidden>
+        <button id="card-mute-sound" class="text-button" type="button" title="Turn sound on" aria-label="Mute all sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="speaker-waves" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="speaker-slash" d="M3 3l18 18"/></svg>
+        </button>
         <a id="create-tree" class="text-button gold-button" href="./">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 7 9h2l-5 5h4l-5 5h18l-5-5h4l-5-5h2l-5-6Zm0 16v3"/></svg> Create Your Own Tree
         </a>
+      </div>
+    </main>
+    <main id="card-envelope" class="card-envelope" aria-labelledby="card-envelope-title" hidden>
+      <div class="card-envelope-panel">
+        <div class="card-envelope-art" aria-hidden="true">
+          <svg class="envelope-back" viewBox="0 0 320 204">
+            <rect x="1" y="1" width="318" height="202" rx="10"/>
+          </svg>
+          <svg class="envelope-flap" viewBox="0 0 320 204">
+            <path class="envelope-flap-mask" d="M1 22V12Q1 1 12 1H308Q319 1 319 12V22L166 134Q160 139 154 134Z"/>
+            <path d="M1 22 154 134Q160 139 166 134L319 22"/>
+            <path class="envelope-hinge" d="M11 1 1 22 M309 1 319 22"/>
+          </svg>
+          <svg class="envelope-side-folds" viewBox="0 0 320 204">
+            <rect class="envelope-front-mask" x="2" y="2" width="316" height="200" rx="9"/>
+            <path d="M2 197 111 102.5 151 68Q160 60 169 68L209 102.5 318 197"/>
+          </svg>
+        </div>
+        <h1 id="card-envelope-title"><span>You've Got</span> <span>a Christmas Card!</span></h1>
+        <button id="open-card" class="text-button gold-button" type="button" disabled>Open Card!</button>
       </div>
     </main>
     <p id="card-loading" class="card-hint" role="status" hidden>Opening your Christmas card&hellip;</p>
@@ -186,21 +208,21 @@
           <span>New Advent Calendar</span>
         </button>
       </div>
+      <section class="credits-creator" aria-label="Creator">
+        <h3>Merry Little Tree</h3>
+        <p class="credits-byline">Created &amp; Developed by <strong class="credits-name">codemod</strong></p>
+        <div class="credits-social">
+          <a href="https://www.youtube.com/codemod3d" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/codemod" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://litt.ly/codemod" target="_blank" rel="noopener noreferrer">All Links</a>
+        </div>
+      </section>
       <details class="settings-group settings-credits">
         <summary>Credits</summary>
-        <section class="credits-creator" aria-label="Creator">
-          <h3>Merry Little Tree</h3>
-          <p class="credits-byline">Created &amp; Developed by <strong class="credits-name">codemod</strong></p>
-          <div class="credits-social">
-            <a href="https://www.youtube.com/codemod3d" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
-            </a>
-            <a href="https://www.instagram.com/codemod" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
-            </a>
-            <a href="https://litt.ly/codemod" target="_blank" rel="noopener noreferrer">All Links</a>
-          </div>
-        </section>
         <section class="credits-section" aria-labelledby="ai-credits-title">
           <h3 id="ai-credits-title">AI Assistants</h3>
           <ul><li>ChatGPT &amp; Codex</li><li>Tripo AI</li></ul>
