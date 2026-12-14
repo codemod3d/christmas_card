@@ -22,8 +22,8 @@
     <meta name="twitter:description" content="A Little Advent Calendar, 24 Magical Surprises" />
     <meta name="twitter:image" content="https://codemod3d.github.io/christmas_card/og.jpg" />
     <meta name="twitter:image:alt" content="Merry Little Tree title beside a decorated Christmas tree and gifts in the snow" />
-    <script type="module" crossorigin src="/christmas_card/assets/index-Clasurhm.js"></script>
-    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-BJi4uoei.css">
+    <script type="module" crossorigin src="/christmas_card/assets/index-BsxgE2EJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-BQUbzMQ_.css">
   </head>
   <body>
     <main class="app">
@@ -118,7 +118,7 @@
       <div id="card-editor-actions">
         <p class="card-hint">Tap the text to personalize your card.</p>
         <div class="card-actions">
-          <button id="download-png" class="text-button" type="button">
+          <button id="download-png" data-save-card class="text-button" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Save Image
           </button>
           <button id="share-card" class="text-button gold-button" type="button">
@@ -129,6 +129,9 @@
       <div id="card-recipient-actions" class="recipient-actions" hidden>
         <button id="card-mute-sound" class="text-button" type="button" title="Turn sound on" aria-label="Mute all sound" aria-pressed="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="speaker-waves" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="speaker-slash" d="M3 3l18 18"/></svg>
+        </button>
+        <button id="download-received-png" data-save-card class="text-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Save Image
         </button>
         <a id="create-tree" class="text-button gold-button" href="./">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 7 9h2l-5 5h4l-5 5h18l-5-5h4l-5-5h2l-5-6Zm0 16v3"/></svg> Create Your Own Tree
@@ -169,6 +172,7 @@
     <dialog id="share-dialog" class="popup" aria-labelledby="share-title">
       <h2 id="share-title">Copy Link</h2>
       <p>Select and copy this link to share it.</p>
+      <p id="share-validity" hidden>Your card link is valid for 30 days.</p>
       <input type="url" readonly aria-label="Share link" />
       <form method="dialog" class="confirm-actions"><button class="text-button" type="submit">Close</button></form>
     </dialog>
