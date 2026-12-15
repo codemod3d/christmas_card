@@ -22,8 +22,8 @@
     <meta name="twitter:description" content="A Little Advent Calendar, 24 Magical Surprises" />
     <meta name="twitter:image" content="https://codemod3d.github.io/christmas_card/og.jpg" />
     <meta name="twitter:image:alt" content="Merry Little Tree title beside a decorated Christmas tree and gifts in the snow" />
-    <script type="module" crossorigin src="/christmas_card/assets/index-XpooVYyX.js"></script>
-    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-RY8271zL.css">
+    <script type="module" crossorigin src="/christmas_card/assets/index-Cytk0lw3.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-Chvdi7lF.css">
   </head>
   <body>
     <main class="app">
@@ -169,6 +169,18 @@
       <button id="skip-card-transition" type="button" aria-label="Skip card animation"></button>
     </div>
     <p id="share-notice" class="popup share-notice" role="status" hidden></p>
+    <dialog id="save-image-dialog" class="popup" aria-labelledby="save-image-title">
+      <div class="popup-header">
+        <h2 id="save-image-title">Save Image</h2>
+        <form method="dialog"><button class="text-button" type="submit">Close</button></form>
+      </div>
+      <p>Press and hold the image to save it. You can also download the PNG.</p>
+      <div class="save-image-preview"><img alt="Your complete Christmas card"></div>
+      <div class="confirm-actions">
+        <button class="text-button" type="button" data-share-image hidden>Share Image</button>
+        <button class="text-button gold-button" type="button" data-download-image>Download PNG</button>
+      </div>
+    </dialog>
     <dialog id="share-dialog" class="popup" aria-labelledby="share-title">
       <h2 id="share-title">Copy Link</h2>
       <p>Select and copy this link to share it.</p>
