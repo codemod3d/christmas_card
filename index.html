@@ -22,8 +22,8 @@
     <meta name="twitter:description" content="A Little Advent Calendar, 24 Magical Surprises" />
     <meta name="twitter:image" content="https://codemod3d.github.io/christmas_card/og.jpg" />
     <meta name="twitter:image:alt" content="Merry Little Tree title beside a decorated Christmas tree and gifts in the snow" />
-    <script type="module" crossorigin src="/christmas_card/assets/index-Cytk0lw3.js"></script>
-    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-Chvdi7lF.css">
+    <script type="module" crossorigin src="/christmas_card/assets/index-DTH75g1V.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas_card/assets/index-DyvQc1Yn.css">
   </head>
   <body>
     <main class="app">
@@ -202,6 +202,14 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M3 4c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg>
           <span>How to Play</span>
         </button>
+        <div class="settings-row language-row">
+          <label id="language-label" for="game-language">Language</label>
+          <select id="game-language">
+            <option value="auto">Auto</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="en">English</option>
+          </select>
+        </div>
       </div>
       <div class="settings-group">
         <p id="mute-status" class="mute-status" hidden>All sound is muted. Your individual settings are saved.</p>
@@ -222,6 +230,10 @@
         <button id="reset-decorations" class="settings-row danger" type="button">
           <svg viewBox="0 0 24 24"><path d="M3 6h3l12 12h3m-4-4 4 4-4 4M3 18h3l4-4m4-4 4-4h3m-4-4 4 4-4 4"/></svg>
           <span>New Advent Calendar</span>
+        </button>
+        <button id="little-note-button" class="settings-row" type="button" aria-haspopup="dialog" aria-controls="little-note-dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          <span>Leave a Little Note</span>
         </button>
       </div>
       <section class="credits-creator" aria-label="Creator">
@@ -262,8 +274,8 @@
       </form>
       <div id="tutorial-art" class="tutorial-art" aria-hidden="true"></div>
       <div class="tutorial-copy" aria-live="polite">
-        <h2 id="tutorial-title"></h2>
-        <p id="tutorial-description"></p>
+        <div class="tutorial-headings"></div>
+        <div class="tutorial-descriptions"></div>
       </div>
       <nav id="tutorial-dots" class="tutorial-dots" aria-label="Tutorial pages"></nav>
       <div class="tutorial-actions">
@@ -271,6 +283,24 @@
         <button id="tutorial-next" type="button">Next</button>
         <form method="dialog"><button id="tutorial-done" type="submit" hidden>Let's Decorate!</button></form>
       </div>
+    </dialog>
+    <dialog id="little-note-dialog" class="popup little-note-popup" aria-labelledby="little-note-title">
+      <div class="popup-header">
+        <h2 id="little-note-title">Leave a Little Note</h2>
+        <form method="dialog">
+          <button id="little-note-close" class="icon-button" type="submit" title="Close note" aria-label="Close note" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </form>
+      </div>
+      <form id="little-note-form" autocomplete="off">
+        <label id="little-note-prompt" for="little-note-message">How was your experience? I'd love to hear your thoughts!</label>
+        <textarea id="little-note-message" rows="5" placeholder="Share your thoughts here..." required aria-describedby="little-note-count little-note-status"></textarea>
+        <div hidden aria-hidden="true"><input type="text" name="website" autocomplete="off" tabindex="-1"></div>
+        <p id="little-note-count">0 / 300</p>
+        <button id="little-note-send" class="little-note-send" type="submit" disabled>Send</button>
+      </form>
+      <p id="little-note-status" role="status"></p>
     </dialog>
     <dialog id="confirm-dialog" class="popup confirmation-popup" aria-labelledby="confirm-title" aria-describedby="confirm-message">
       <h2 id="confirm-title"></h2>
